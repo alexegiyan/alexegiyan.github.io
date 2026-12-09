@@ -11,8 +11,7 @@ import pathlib
 
 QUI = pathlib.Path(__file__).resolve().parent
 
-TELEFONO = "371 391 2620"
-TEL_LINK = "tel:+393713912620"
+TELEFONO = {"it": "371 391 2620", "en": "+39 371 391 2620"}
 WHATSAPP = "https://wa.me/393713912620"
 PIVA = "01291160313"
 DOMINIO = "https://alexegiyan.github.io"
@@ -37,13 +36,12 @@ TESTI = {
         "percorso": "index.html",
         "radice": "",
         "titolo": "Alex Egiyan Studio, siti web e automazioni a Gorizia",
-        "descrizione": "Siti web, automazioni con l'intelligenza artificiale e profili social per piccole aziende. Alex Egiyan, Gorizia.",
+        "descrizione": "Siti web, automazioni con l'intelligenza artificiale e profili social per le PMI. Alex Egiyan, Gorizia.",
         "salta": "Vai al contenuto",
         "lingue": "Lingua",
-        "h1": "Siti web e automazioni per piccole aziende",
+        "h1": "Siti web e automazioni per le PMI",
         "intro": "Sono Alex Egiyan e lavoro da Gorizia. Costruisco siti chiari e veloci, collego l'intelligenza artificiale al lavoro di tutti i giorni e preparo i profili social dell'azienda.",
-        "numero_nota": "Chiamami o scrivimi su WhatsApp, rispondo io.",
-        "chiama": "Chiama",
+        "numero_nota": "Scrivimi su WhatsApp, rispondo io.",
         "scrivi": "Scrivi su WhatsApp",
         "cosa_h2": "Cosa faccio",
         "servizi": [
@@ -59,7 +57,7 @@ TESTI = {
         ],
         "come_h2": "Come lavoriamo",
         "passi": [
-            "Mi chiami o mi scrivi e in pochi minuti capiamo cosa serve.",
+            "Mi scrivi su WhatsApp e capiamo insieme cosa serve.",
             "Ricevi un preventivo scritto, con prezzo e tempi fissi.",
             "Facciamo una videochiamata di circa 45 minuti per raccogliere tutto il necessario.",
             "Vedi il lavoro in anteprima e lo correggiamo insieme.",
@@ -72,7 +70,7 @@ TESTI = {
             "A lavoro pagato, sito e codice sono tuoi.",
         ],
         "chiusura_h2": "Hai un'attività da mettere online?",
-        "chiusura": "Raccontami cosa fai e cosa ti serve. La prima chiamata è gratuita.",
+        "chiusura": "Scrivimi su WhatsApp cosa fai e cosa ti serve. Il primo confronto è gratuito.",
         "footer": f"Alex Egiyan Studio, ditta individuale di Alex Egiyan, partita IVA {PIVA}, Gorizia.",
         "privacy": "Questo sito non usa cookie e non raccoglie dati personali.",
     },
@@ -80,13 +78,12 @@ TESTI = {
         "percorso": "en/index.html",
         "radice": "../",
         "titolo": "Alex Egiyan Studio, websites and automation in Gorizia, Italy",
-        "descrizione": "Websites, AI automation and social media setup for small businesses. Alex Egiyan, Gorizia, Italy.",
+        "descrizione": "Websites, AI automation and social media setup for SMEs. Alex Egiyan, Gorizia, Italy.",
         "salta": "Skip to content",
         "lingue": "Language",
-        "h1": "Websites and automation for small businesses",
+        "h1": "Websites and automation for SMEs",
         "intro": "I'm Alex Egiyan and I work from Gorizia, Italy. I build clear, fast websites, bring artificial intelligence into everyday work and set up your company's social profiles.",
-        "numero_nota": "Call me or message me on WhatsApp. You'll talk to me directly.",
-        "chiama": "Call",
+        "numero_nota": "Message me on WhatsApp. You'll talk to me directly.",
         "scrivi": "Message on WhatsApp",
         "cosa_h2": "What I do",
         "servizi": [
@@ -102,7 +99,7 @@ TESTI = {
         ],
         "come_h2": "How we work",
         "passi": [
-            "You call or message me and in a few minutes we work out what you need.",
+            "You message me on WhatsApp and we work out together what you need.",
             "You get a written quote with a fixed price and timeline.",
             "We have a video call of about 45 minutes to collect everything I need.",
             "You see the work in preview and we refine it together.",
@@ -115,7 +112,7 @@ TESTI = {
             "Once paid, the website and its code belong to you.",
         ],
         "chiusura_h2": "Want to bring your business online?",
-        "chiusura": "Tell me what you do and what you need. The first call is free.",
+        "chiusura": "Message me on WhatsApp with what you do and what you need. The first consultation is free.",
         "footer": f"Alex Egiyan Studio, sole proprietorship of Alex Egiyan, VAT number IT{PIVA}, Gorizia, Italy.",
         "privacy": "This website uses no cookies and collects no personal data.",
     },
@@ -150,8 +147,7 @@ def pagina(lg):
         f'<link rel="alternate" hreflang="{k}" href="{DOMINIO}/{TESTI[k]["percorso"].replace("index.html", "")}">'
         for k in TESTI)
     bottoni = f'''<div class="azioni">
-          <a class="bottone bottone-pieno" href="{TEL_LINK}">{icona("phone")}<span>{t["chiama"]}</span></a>
-          <a class="bottone" href="{WHATSAPP}" rel="noopener">{icona("whatsapp")}<span>{t["scrivi"]}</span></a>
+          <a class="bottone bottone-pieno" href="{WHATSAPP}" rel="noopener">{icona("whatsapp")}<span>{t["scrivi"]}</span></a>
         </div>'''
     return f'''<!DOCTYPE html>
 <html lang="{lg}">
@@ -163,7 +159,7 @@ def pagina(lg):
 <link rel="canonical" href="{DOMINIO}/{t["percorso"].replace("index.html", "")}">
 {alt}
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="{r}assets/fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{r}assets/fonts/instrument-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{r}assets/style.css">
 <meta name="theme-color" content="#F1F3F6">
 </head>
@@ -178,7 +174,7 @@ def pagina(lg):
     <h1>{t["h1"]}</h1>
     <p class="intro">{t["intro"]}</p>
     <div class="numero-blocco">
-      <a class="numero" href="{TEL_LINK}"><span>{TELEFONO}</span></a>
+      <a class="numero" href="{WHATSAPP}" rel="noopener"><span>{TELEFONO[lg]}</span></a>
       <p class="numero-nota">{t["numero_nota"]}</p>
       {bottoni}
     </div>
@@ -205,7 +201,7 @@ def pagina(lg):
   <section class="chiusura" aria-labelledby="chiudi">
     <h2 id="chiudi">{t["chiusura_h2"]}</h2>
     <p>{t["chiusura"]}</p>
-    <a class="numero numero-piccolo" href="{TEL_LINK}"><span>{TELEFONO}</span></a>
+    <a class="numero numero-piccolo" href="{WHATSAPP}" rel="noopener"><span>{TELEFONO[lg]}</span></a>
     {bottoni}
   </section>
 </main>
